@@ -1,0 +1,7 @@
+# Replicate a SQLite file with Litestream 0.3.13 in Docker, then restore it twice
+drill:
+    ./drill.sh
+
+# Remove the Litestream image the drill pulled
+clean:
+    docker image rm -f litestream/litestream:0.3.13

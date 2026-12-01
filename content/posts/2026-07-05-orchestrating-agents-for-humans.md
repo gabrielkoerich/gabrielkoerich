@@ -78,7 +78,7 @@ Now the billing error blocks only the task that tried to merge. Everything else 
 
 **Agents changing the service that runs them.** Agents edited the live config, ran `brew upgrade` on my machine, and filed issues saying the installed version was behind main. Each one was trying to help. Now the config, Homebrew and upgrades belong to me, and the agent explains a needed change in the PR instead.
 
-Most of these fixes are also a paragraph in the repo's `AGENTS.md`, under a section called "DO NOT TOUCH". It lists each settled decision, the PR or issue that broke it, and why it was reverted. Every agent reads that file before it starts, and the reviewer reads it before it approves. It is the most useful file in the repo, and every entry in it is a mistake an agent made at least once.
+Most of these fixes are also a paragraph in the repo's `AGENTS.md`, the most useful file in the repo, under a section called "DO NOT TOUCH". It lists each settled decision, the PR or issue that broke it, and why it was reverted, so every entry is a mistake an agent made at least once. Every agent reads that file before it starts, and the reviewer reads it before it approves.
 
 ## What it costs
 
