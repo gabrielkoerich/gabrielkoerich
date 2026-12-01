@@ -44,4 +44,4 @@ I build Solana DeFi protocols in Rust and write tooling for AI agents. Previousl
 
 ---
 
-[Website](https://gabrielkoerich.com) · [X](https://x.com/gabrielmkoerich) · [LinkedIn](https://linkedin.com/in/gabrielkoerich) · [Projects](https://projects.gabrielkoerich.com)
+[[Website](https://gabrielkoerich.com)] [[X](https://x.com/gabrielmkoerich)] [[LinkedIn](https://linkedin.com/in/gabrielkoerich)] [[Projects](https://projects.gabrielkoerich.com)]
