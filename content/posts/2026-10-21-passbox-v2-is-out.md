@@ -70,7 +70,7 @@ The agent part of the prompt is whatever the job sets in `PASSBOX_AGENT`, and th
 
 I approve secrets and app reads in different ways. A job's secrets come from one `passbox grant` a day, so the box costs me one fingerprint a day for all of them. The app reads are covered by windows. My Mac's `config.toml` lists every read-only tool at `24h`, so each tool prompts the first time a job calls it that day. When I tested it from the Linux box on October 21, the first `things3` call prompted and the calls after it came back in 0.2 seconds with no prompt.
 
-The `imap` plugin shows why the broker runs a plugin that needs a secret itself. My IMAP account is in the store on the Mac, so a job on the Linux box asks for `imap search` and gets back only the mail, while the password stays on the Mac.
+The broker runs a plugin that needs a secret itself, such as `imap`, and my IMAP account is in the store on the Mac. So a job on the Linux box asks for `imap search` and gets back only the mail, while the password stays on the Mac.
 
 ## passbox gives, it never acts
 

@@ -36,7 +36,7 @@ Spawning is also cheaper. A thread spawn and join cost 17 to 20 µs here. A Toki
 
 [orch](@/posts/2026-07-05-orchestrating-agents-for-humans.md), the service that runs my coding agents, is this shape. One process runs the tick loop, GitHub polling, tmux output capture every two seconds, a Discord websocket and a Telegram bot. Almost all of it is waiting, so it all lives on one Tokio runtime.
 
-Cloudflare made the same choice at a much larger scale. [Their Rust proxy, Pingora](https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/), uses threads with work stealing instead of NGINX's processes, so that every request can share one connection pool. Connection reuse for one large customer went from 87.1% to 99.92%, and the service used about 70% less CPU and 67% less memory.
+Cloudflare did the same with [Pingora](https://blog.cloudflare.com/how-we-built-pingora-the-proxy-that-connects-cloudflare-to-the-internet/), its Rust proxy, at a much larger scale than my one process. Pingora uses threads with work stealing instead of NGINX's processes, so every request can share one connection pool. Their post says connection reuse for one large customer went from 87.1% to 99.92%, and the service used about 70% less CPU and 67% less memory.
 
 ## The rule that breaks it: do not block the runtime
 

@@ -1,0 +1,8 @@
+# Same shape as the OpenCVM config, with a local directory in place of R2
+dbs:
+  - path: /drill/app.sqlite
+    replicas:
+      - type: file
+        path: /drill/replica
+        retention: 48h
+        snapshot-interval: 24h
