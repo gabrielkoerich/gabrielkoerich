@@ -6,11 +6,11 @@ I build Solana DeFi protocols in Rust and write tooling for AI agents. Previousl
 
 <!-- projects:start -->
 - **[orch](https://github.com/gabrielkoerich/orch)** - Autonomous Agents Orchestrator Experiment [orch.gabrielkoerich.com](https://orch.gabrielkoerich.com)
-- **[brain](https://github.com/gabrielkoerich/brain)** - One binary that gives you and your coding agents a shared knowledge base, through MCP, a CLI or HTTP
-- **[shipcheck](https://github.com/gabrielkoerich/shipcheck)** - Run GitHub Actions locally with on host or with act, cache the result by git tree, and post it as the PR's required check. [shipcheck.run](https://shipcheck.run)
-- **[passbox](https://github.com/gabrielkoerich/passbox)** - A password manager for AI agents. A fingerprint releases one secret into one process, not into the agent's context. [passbox.gabrielkoerich.com](https://passbox.gabrielkoerich.com)
 - **[dotfiles](https://github.com/gabrielkoerich/dotfiles)** - Gabriel's config files (zsh, tmux, git, etc) + backups, brew installs, coding agents and macOS setup.
 - **[tmux-agents](https://github.com/gabrielkoerich/tmux-agents)** - tmux plugin that tracks Claude Code, Codex and OpenCode in your panes, locally and over ssh, with a sidebar, a go to anywhere picker, notifications, and agents that come back after a restart
+- **[shipcheck](https://github.com/gabrielkoerich/shipcheck)** - Run GitHub Actions locally with on host or with act, cache the result by git tree, and post it as the PR's required check. [shipcheck.run](https://shipcheck.run)
+- **[brain](https://github.com/gabrielkoerich/brain)** - One binary that gives you and your coding agents a shared knowledge base, through MCP, a CLI or HTTP
+- **[passbox](https://github.com/gabrielkoerich/passbox)** - A password manager for AI agents. A fingerprint releases one secret into one process, not into the agent's context. [passbox.gabrielkoerich.com](https://passbox.gabrielkoerich.com)
 - **[git-cow](https://github.com/gabrielkoerich/git-cow)** - Git worktrees that share files through copy-on-write clones (APFS, XFS, btrfs). A git subcommand and a Rust crate [docs.rs/git-cow](https://docs.rs/git-cow)
 - **[dylint-lints](https://github.com/gabrielkoerich/dylint-lints)** - Custom Rust lints for dylint, for rules Clippy does not have
 - **[tmux-osc-7577](https://github.com/gabrielkoerich/tmux-osc-7577)** - tmux plugin for the OSC 7577 Program Resume Protocol: programs report how to start them again, and they come back after tmux restarts. One small C reader serves every pane
