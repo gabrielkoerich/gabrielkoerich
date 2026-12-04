@@ -5,7 +5,7 @@ description = "Senior Software Engineer with 15+ years experience"
 
 ## Summary <a href="{{ asset(path="gabrielkoerich-cv.pdf") }}" class="no-print" style="float: right; font-size: 0.85em; font-weight: normal;">Download as PDF</a>
 
-Senior software engineer with 15+ years building production systems. My work is in two areas: backends that do many things at once (queues, background workers, retries and concurrency), and smart contracts that hold and move user funds. The contracts are fuzz tested, audited and upgraded through a multisig.
+Senior software engineer with 15+ years building production systems. Most of my work is in two areas: backends that do many things at once (queues, background workers, retries and concurrency), and smart contracts that hold and move user funds. The contracts are fuzz tested, audited and upgraded through a multisig.
 
 I have written Rust since 2021 and I'm currently building DeFi on Solana. Previously founded Bulldesk, a marketing automation SaaS that ran 500M+ background jobs a month, acquired in 2021. BBA in Finance.
 
