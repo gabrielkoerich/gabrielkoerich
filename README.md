@@ -5,9 +5,9 @@ I build Solana DeFi protocols in Rust and write tooling for AI agents. Previousl
 ## Current Projects
 
 <!-- projects:start -->
+- **[passbox](https://github.com/gabrielkoerich/passbox)** - A password manager for AI agents. A fingerprint releases one secret into one process, not into the agent's context. [passbox.gabrielkoerich.com](https://passbox.gabrielkoerich.com)
 - **[reclaim](https://github.com/gabrielkoerich/reclaim)** - Find and free disk space on a developer machine, with real sizes for copy-on-write clones
 - **[orch](https://github.com/gabrielkoerich/orch)** - The software factory ready for the new agent era. Turns a markdown plan into GitHub issues and builds them into merged pull requests with Claude Code, Codex and OpenCode, on your machine and the subscriptions you already pay for. [orch.works](https://orch.works)
-- **[passbox](https://github.com/gabrielkoerich/passbox)** - A password manager for AI agents. A fingerprint releases one secret into one process, not into the agent's context. [passbox.gabrielkoerich.com](https://passbox.gabrielkoerich.com)
 - **[dotfiles](https://github.com/gabrielkoerich/dotfiles)** - Gabriel's config files (zsh, tmux, git, etc) + backups, brew installs, coding agents and macOS setup.
 - **[tmux-sessions](https://github.com/gabrielkoerich/tmux-sessions)** - Run a program in a detached tmux session and watch it: an async Rust crate
 - **[tmux-agents](https://github.com/gabrielkoerich/tmux-agents)** - tmux plugin that tracks Claude Code, Codex and OpenCode in your panes, locally and over ssh, with a sidebar, a go to anywhere picker, notifications, and agents that come back after a restart
