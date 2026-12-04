@@ -6,9 +6,9 @@ template = "about.html"
 aliases = ["/now/"]
 +++
 
-I'm Gabriel Koerich, a software engineer from Brazil. I started coding at 13, and I have built production software for more than 15 years. I'm also the dad of a lovely daughter.
+I'm Gabriel Koerich, a software engineer from Florianópolis. I started coding at 13, and I have built production software for more than 15 years. I'm also the dad of a lovely daughter.
 
-I studied business administration with a focus on finance. In 2013 I founded Algorit, a small software house that built custom web applications for clients. In 2015 I founded Bulldesk, a marketing automation and CRM platform. I built most of it myself, ran a team of developers, and handled the infrastructure, the product and the finances. I exited in 2021.
+I studied business administration with a focus on finance. In 2013 I founded Algorit, a small software house that built custom web applications for clients. In 2015 I founded Bulldesk, a marketing automation and CRM platform. I built most of it myself, ran a team of developers, and handled the infrastructure, the product and the finances. The business was acquired in 2021.
 
 After Bulldesk I wanted to learn something new, completely different from what I had been doing. I wanted to work close to finance and learn new languages, and that is how I found Rust and Solana. I started as a freelancer, building smart contracts, dapps and SDKs, and learning the whole process and a new paradigm. Currently I design, architect, implement and deploy DeFi protocols on Solana and EVM.
 
