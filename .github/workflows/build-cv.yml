@@ -8,6 +8,7 @@ on:
       - content/cv.md
       - content/cv-summary.md
       - justfile
+      - .github/workflows/build-cv.yml
 
 jobs:
   build:
@@ -36,5 +37,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
             git commit -m "Update CV PDF"
+            # The deploy workflow runs on the same push and commits the README first
+            git pull --rebase
             git push
           fi
