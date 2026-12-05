@@ -5,6 +5,7 @@ I build Solana DeFi protocols in Rust and write tooling for AI agents. Previousl
 ## Current Projects
 
 <!-- projects:start -->
+- **[brain](https://github.com/gabrielkoerich/brain)** - One binary that gives you and your coding agents a shared knowledge base, through MCP, a CLI or HTTP
 - **[orch](https://github.com/gabrielkoerich/orch)** - The software factory ready for the new agent era. Turns a markdown plan into GitHub issues and builds them into merged pull requests with Claude Code, Codex and OpenCode, on your machine and the subscriptions you already pay for. [orch.works](https://orch.works)
 - **[dotfiles](https://github.com/gabrielkoerich/dotfiles)** - Gabriel's config files (zsh, tmux, git, etc) + backups, brew installs, coding agents and macOS setup.
 - **[reclaim](https://github.com/gabrielkoerich/reclaim)** - Find and free disk space on a developer machine, with real sizes for copy-on-write clones
@@ -12,7 +13,6 @@ I build Solana DeFi protocols in Rust and write tooling for AI agents. Previousl
 - **[tmux-sessions](https://github.com/gabrielkoerich/tmux-sessions)** - Run a program in a detached tmux session and watch it: an async Rust crate
 - **[tmux-agents](https://github.com/gabrielkoerich/tmux-agents)** - tmux plugin that tracks Claude Code, Codex and OpenCode in your panes, locally and over ssh, with a sidebar, a go to anywhere picker, notifications, and agents that come back after a restart
 - **[shipcheck](https://github.com/gabrielkoerich/shipcheck)** - Run GitHub Actions locally with on host or with act, cache the result by git tree, and post it as the PR's required check. [shipcheck.run](https://shipcheck.run)
-- **[brain](https://github.com/gabrielkoerich/brain)** - One binary that gives you and your coding agents a shared knowledge base, through MCP, a CLI or HTTP
 - **[git-cow](https://github.com/gabrielkoerich/git-cow)** - Git worktrees that share files through copy-on-write clones (APFS, XFS, btrfs). A git subcommand and a Rust crate [docs.rs/git-cow](https://docs.rs/git-cow)
 - **[dylint-lints](https://github.com/gabrielkoerich/dylint-lints)** - Custom Rust lints for dylint, for rules Clippy does not have
 - **[tmux-osc-7577](https://github.com/gabrielkoerich/tmux-osc-7577)** - tmux plugin for the OSC 7577 Program Resume Protocol: programs report how to start them again, and they come back after tmux restarts. One small C reader serves every pane
