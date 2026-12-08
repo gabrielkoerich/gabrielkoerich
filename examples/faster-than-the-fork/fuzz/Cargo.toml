@@ -1,0 +1,8 @@
+[package]
+name = "udivmod-fuzz"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[profile.release]
+overflow-checks = true

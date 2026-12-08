@@ -1,0 +1,11 @@
+[package]
+name = "solana-compiler-builtins"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+description = "Solana compiler builtins"
+repository = "https://github.com/blueshift-gg/solana-compiler-builtins"
+keywords = ["solana", "sbpf", "builtins", "no-std"]
+
+[features]
+weak-linkage = []

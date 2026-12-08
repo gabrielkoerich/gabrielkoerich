@@ -1,0 +1,29 @@
+{
+  "$schema": "https://encore.dev/schemas/infra.schema.json",
+  "sql_servers": [
+    {
+      "host": "postgres:5432",
+      "databases": {
+        "signups": {
+          "name": "signups",
+          "username": "encore",
+          "password": {"$env": "DB_PASSWORD"}
+        }
+      }
+    }
+  ],
+  "pubsub": [
+    {
+      "type": "nsq",
+      "hosts": "nsqd:4150",
+      "topics": {
+        "signed-up": {
+          "name": "signed-up",
+          "subscriptions": {
+            "send-welcome": {"name": "send-welcome"}
+          }
+        }
+      }
+    }
+  ]
+}

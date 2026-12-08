@@ -1,0 +1,22 @@
+# Needs Rust 1.100 or later, so rust:1 works once 1.100 is stable
+img := "rust:1"
+run := 'docker run --rm -v "$PWD":/app -w /app ' + img
+
+# The hook proves every freed block is zeroed
+test:
+    {{run}} cargo test -- --nocapture
+
+# Zeroizing<Vec<u8>> frees 4 old buffers with the secret
+growth:
+    {{run}} cargo run --example zeroize_growth
+
+# SecretAlloc vs Global per allocation
+cost:
+    {{run}} cargo run --release --example cost
+
+# mlock fails, try_reserve returns the error
+limit:
+    docker run --rm --ulimit memlock=0:0 -v "$PWD":/app -w /app {{img}} cargo run --example limit
+
+clean:
+    rm -rf target

@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 POSTS = 5
+PROJECTS = 10
 # A repo counts as current while it had a push in this many days
 CURRENT_DAYS = 360
 SKIP = {"gabrielkoerich", "gabrielkoerich.github.io", "homebrew-tap"}
@@ -64,7 +65,7 @@ def projects():
 
         lines.append(line)
 
-    return lines
+    return lines[:PROJECTS]
 
 
 def fill(text, name, lines):

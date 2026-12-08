@@ -1,0 +1,23 @@
+image := "faster-than-the-fork"
+run := "docker run --rm -v " + justfile_directory() + ":/work -v faster-than-the-fork-cargo:/usr/local/cargo/registry " + image
+
+# Build the image with a pinned nightly, sbpf-linker 0.2.3 and platform-tools v1.57
+image:
+    docker build -t {{ image }} .
+
+# Build the probe once per attempt and once with platform-tools, then print compute units for every case
+cu: image
+    {{ run }} sh -c 'for i in 1 2 3 4 5 6; do rm -rf /tmp/w && mkdir -p /tmp/w && cp -r /work/builtins /work/probe /tmp/w/ && cp /work/attempts/$i.rs /tmp/w/builtins/src/lib.rs && cd /tmp/w/probe && CARGO_TARGET_DIR=/work/target/attempt-$i cargo build-bpf --features safe-panic,u128-div >/dev/null 2>&1 && cp /work/target/attempt-$i/bpfel-unknown-none/release/libprobe.so /work/target/attempt-$i.so && echo "built attempt $i"; done'
+    {{ run }} sh -c 'cd /work/probe && CARGO_TARGET_DIR=/work/target/pt cargo +solana build --release --target sbpfv3-solana-solana --features safe-panic,u128-div >/dev/null 2>&1 && cp /work/target/pt/sbpfv3-solana-solana/release/probe.so /work/target/platform-tools.so && echo "built platform-tools"'
+    {{ run }} sh -c 'cd /work/probe && for v in attempt-1 attempt-2 attempt-3 attempt-4 attempt-5 attempt-6 platform-tools; do echo "== $v"; ELF=/work/target/$v CARGO_TARGET_DIR=/work/target/host cargo test --release --test probe -- --nocapture 2>&1 | grep cu=; done'
+
+# Without the new libcalls, u128 division does not link
+before: image
+    {{ run }} sh -c 'rm -rf /tmp/w && mkdir -p /tmp/w && cp -r /work/builtins /work/probe /tmp/w/ && cp /work/attempts/0-before.rs /tmp/w/builtins/src/lib.rs && cd /tmp/w/probe && CARGO_TARGET_DIR=/work/target/before cargo build-bpf --features safe-panic,u128-div 2>&1 | grep Error:'
+
+# Check all six attempts against native u128 division on the host
+fuzz count="20000000":
+    docker run --rm -v {{ justfile_directory() }}/fuzz:/w -w /w rust:1-bookworm cargo run --release -q -- {{ count }}
+
+clean:
+    rm -rf target fuzz/target

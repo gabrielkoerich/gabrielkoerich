@@ -1,0 +1,10 @@
+# qmd at the commit the post used, run with bun in Docker
+img := "oven/bun:1"
+qmd := "github:tobi/qmd#63028fd"
+
+# Index the three notes and run a full text search the way an agent would
+search query="ZETA exchange":
+    docker run --rm -v "$PWD/notes":/notes:ro -v "$PWD/.bun-cache":/root/.bun/install/cache {{img}} bash -c 'export PATH="$HOME/.bun/bin:$PATH" && bun install -g {{qmd}} >/dev/null && qmd --index blogdemo collection add /notes --name demo >/dev/null && qmd --index blogdemo search "{{query}}" -n 5'
+
+clean:
+    rm -rf .bun-cache

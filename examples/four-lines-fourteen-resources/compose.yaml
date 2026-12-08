@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: encore
+      POSTGRES_PASSWORD: local-only
+      POSTGRES_DB: signups
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "encore", "-d", "signups"]
+      interval: 1s
+      retries: 30
+
+  nsqd:
+    image: nsqio/nsq:v1.3.0
+    command: /nsqd
+
+  app:
+    image: encore-vs-terraform:dev
+    environment:
+      DB_PASSWORD: local-only
+    ports:
+      - "4100:8080"
+    depends_on: [postgres, nsqd]

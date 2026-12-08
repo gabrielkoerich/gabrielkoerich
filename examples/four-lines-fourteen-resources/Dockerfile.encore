@@ -1,0 +1,8 @@
+FROM node:24-bookworm-slim
+ARG ENCORE_VERSION=1.58.6
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates git \
+    && rm -rf /var/lib/apt/lists/* \
+    && npm install -g bun \
+    && curl -fsSL https://encore.dev/install.sh | bash -s "$ENCORE_VERSION"
+ENV PATH="/root/.encore/bin:$PATH"
+WORKDIR /app

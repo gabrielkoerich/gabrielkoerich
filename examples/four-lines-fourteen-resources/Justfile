@@ -1,0 +1,40 @@
+# Every tool runs in a container, nothing is installed on the host
+encore := "docker run --rm -v $PWD/app:/app -v encore-vs-terraform-modules:/app/node_modules -v /var/run/docker.sock:/var/run/docker.sock encore-cli:1.58.6"
+terraform := "docker run --rm -v $PWD/terraform:/w -v encore-vs-terraform-providers:/w/.terraform -w /w hashicorp/terraform:1.13"
+
+# Build the image that carries the Encore CLI
+cli:
+    docker build -f Dockerfile.encore -t encore-cli:1.58.6 .
+
+# Build the app image from the code and infra.config.json
+build: cli
+    {{ encore }} bun install
+    {{ encore }} encore build docker --config infra.config.json encore-vs-terraform:dev
+
+# Run the app image with Postgres and NSQ, then apply the migration
+up:
+    docker compose -p encore-example up -d --wait postgres nsqd
+    docker compose -p encore-example exec -T postgres psql -U encore -d signups < app/signups/migrations/1_create_signups.up.sql
+    docker compose -p encore-example up -d app
+    @for i in $(seq 30); do curl -s -o /dev/null http://127.0.0.1:4100/ && exit 0; sleep 1; done; echo "app did not answer on :4100 in 30s"; exit 1
+
+# Sign up one email and show the row the subscriber marked
+signup email="hello@example.com":
+    curl -s -X POST http://127.0.0.1:4100/signup -d '{"email":"{{ email }}"}'
+    @echo
+    sleep 2
+    docker compose -p encore-example exec -T postgres psql -U encore -d signups -c "select id, email, welcomed from signups"
+
+# Check the Terraform that provisions the same infrastructure on AWS
+validate:
+    {{ terraform }} fmt -check
+    {{ terraform }} init -backend=false -input=false
+    {{ terraform }} validate
+
+down:
+    docker compose -p encore-example down -v
+
+# Stop everything and remove the images and volumes the recipes created
+clean: down
+    docker volume rm -f encore-vs-terraform-modules encore-vs-terraform-providers
+    docker image rm -f encore-cli:1.58.6 encore-vs-terraform:dev

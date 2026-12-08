@@ -1,0 +1,10 @@
+# Build and run the three formats in LiteSVM
+run:
+    docker run --rm -v "$PWD":/app -w /app rust:1 cargo run --release
+
+# Read-only getBlock calls on ten mainnet slots
+sample slot="454115750":
+    docker run --rm -v "$PWD":/app -w /app python:3.12-slim python mainnet_sample.py {{slot}}
+
+clean:
+    rm -rf target

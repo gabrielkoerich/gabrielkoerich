@@ -1,0 +1,30 @@
+run := "docker run --rm -v " + justfile_directory() + ":/work -v upstream-solana-cargo:/usr/local/cargo/registry upstream-solana"
+
+image:
+    docker build -t upstream-solana .
+
+# The template's panic handler, every check after it is gone
+build-ub: image
+    {{run}} sh -c 'cargo build-bpf && cp target/bpfel-unknown-none/release/libprobe.so /work/probe-ub.so'
+
+# A panic handler that calls abort
+build-safe: image
+    {{run}} sh -c 'cargo build-bpf --features safe-panic && cp target/bpfel-unknown-none/release/libprobe.so /work/probe-safe.so'
+
+# The same program through platform-tools v1.57, for sBPF v3
+build-pt: image
+    {{run}} sh -c 'CARGO_TARGET_DIR=target-pt cargo +solana build --release --target sbpfv3-solana-solana --features safe-panic,u128-div && cp target-pt/sbpfv3-solana-solana/release/probe.so /work/probe-pt.so'
+
+# Runs every case of each .so under Mollusk and prints result and compute units
+test: build-ub build-safe build-pt
+    for v in ub safe pt; do echo "== $v"; {{run}} sh -c "ELF=/work/probe-$v cargo test --release --test probe -- --nocapture 2>&1 | grep -E '^(table|100|200|u128|f64)'"; done
+
+# u128 division does not link with sbpf-linker 0.2.3
+u128-div: image
+    {{run}} sh -c 'cargo build-bpf --features safe-panic,u128-div 2>&1 | grep Error:'
+
+disasm: build-ub build-safe
+    {{run}} sh -c 'rustup component add llvm-tools >/dev/null 2>&1; od=$(find / -name llvm-objdump -type f | head -1); $od -d --no-show-raw-insn /work/probe-ub.so | head -40'
+
+clean:
+    rm -rf probe/target probe/target-pt probe-*.so
